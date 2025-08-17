@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تمرین یار | برنامه تمرینی هوشمند</title>
+    <!-- Vazir Font from Google Fonts -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap">
+    <!-- Google Material Design Icons -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <style>
+        /* CSS for a modern, Material Design-like look */
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap');
+
+        :root {
+            --primary-color: #4285F4;
+            --primary-dark: #1A73E8;
+            --background-color: #F0F2F5;
+            --card-background: #FFFFFF;
+            --text-color: #333;
+            --border-radius: 12px;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            direction: rtl;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        main {
+            width: 100%;
+            max-width: 700px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .card {
+            background-color: var(--card-background);
+            padding: 24px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .card h2 {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 8px;
+        }
+
+        .input-group, .checkbox-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        input[type="text"], select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 1em;
+            transition: border-color 0.3s ease;
+            text-align: right;
+        }
+        
+        input[type="text"] {
+            direction: rtl;
+        }
+
+        input[type="text"]:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.2);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .checkbox-group input {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            border-radius: 4px;
+            accent-color: var(--primary-color);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.1s ease;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: var(--primary-dark);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        #trainingProgram {
+            white-space: pre-wrap;
+            font-size: 1em;
+            background-color: #f9f9f9;
+            padding: 24px;
+            border-radius: 8px;
+            border: 1px dashed #ddd;
+            margin-top: 16px;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        
+        #trainingProgram pre {
+            font-family: 'Vazirmatn', sans-serif;
+            white-space: pre-wrap;
+        }
+
+        #loading {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border-left-color: var(--primary-color);
+            animation: spin 1s ease infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        footer {
+            margin-top: auto;
+            padding: 20px;
+            text-align: center;
+            color: #777;
+            font-size: 0.9em;
+        }
+        
+        .message-box {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #fff;
+            padding: 20px 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: none;
+            text-align: center;
+        }
+        
+        .message-box p {
+            margin-bottom: 15px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .action-buttons button {
+            width: auto;
+            padding: 12px 24px;
+        }
+        
+        .sound-icon {
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <h1>تمرین یار</h1>
+        <p>تولید برنامه تمرینی یک‌ماهه با هوش مصنوعی</p>
+    </header>
+
+    <main>
+        <div class="card">
+            <h2>ورودی‌ها</h2>
+            <form id="trainingForm">
+                <div class="input-group">
+                    <label for="goal">هدف شما از ورزش چیست؟</label>
+                    <select id="goal" required>
+                        <option value="افزایش حجم عضلانی">افزایش حجم عضلانی</option>
+                        <option value="کاهش وزن و چربی سوزی">کاهش وزن و چربی سوزی</option>
+                        <option value="افزایش قدرت">افزایش قدرت</option>
+                        <option value="افزایش استقامت قلبی و عروقی">افزایش استقامت قلبی و عروقی</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="level">سطح آمادگی جسمانی شما:</label>
+                    <select id="level" required>
+                        <option value="مبتدی">مبتدی</option>
+                        <option value="متوسط">متوسط</option>
+                        <option value="حرفه‌ای">حرفه‌ای</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="equipment">تجهیزات ورزشی در دسترس:</label>
+                    <input type="text" id="equipment" placeholder="مثال: دمبل، هالتر، کش ورزشی" required>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="coachApproval" required>
+                    <label for="coachApproval">تایید می‌کنم که برنامه توسط یک مربی ورزشی تأیید شود.</label>
+                </div>
+
+                <button type="submit" id="generateBtn">تولید برنامه ✨</button>
+            </form>
+        </div>
+
+        <div class="card" id="outputCard" style="display:none;">
+            <h2>برنامه تمرینی یک‌ماهه</h2>
+            <div id="loading" style="display:none;">
+                <div class="spinner"></div>
+                <p>در حال تولید برنامه...</p>
+            </div>
+            <div id="trainingProgram"></div>
+
+            <div class="action-buttons">
+                <button id="downloadPdfBtn">دانلود به صورت PDF</button>
+                <button id="generateDietBtn">برنامه غذایی ✨</button>
+                <button id="playAudioBtn">توصیه صوتی ✨</button>
+            </div>
+            <div id="dietProgram" style="display:none; margin-top: 20px;"></div>
+        </div>
+    </main>
+    
+    <footer>
+        <p>قدرت گرفته از هوش مصنوعی Gemini و ❤️</p>
+    </footer>
+    
+    <!-- Custom message box for alerts -->
+    <div id="messageBox" class="message-box">
+        <p id="messageText"></p>
+        <button onclick="document.getElementById('messageBox').style.display='none'">باشه</button>
+    </div>
+
+    <!-- External Libraries for PDF generation and audio -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script>
+        // JavaScript for the core application logic
+
+        // A. IMPORTANT: REPLACE THIS WITH YOUR ACTUAL API KEY
+        // Get your API key from Google AI Studio.
+        // For security, never hardcode this key in a real-world application.
+        const API_KEY = ""; 
+
+        // B. DOM Element References
+        const form = document.getElementById('trainingForm');
+        const goalInput = document.getElementById('goal');
+        const levelInput = document.getElementById('level');
+        const equipmentInput = document.getElementById('equipment');
+        const coachApprovalCheckbox = document.getElementById('coachApproval');
+        const generateBtn = document.getElementById('generateBtn');
+        const outputCard = document.getElementById('outputCard');
+        const trainingProgramDiv = document.getElementById('trainingProgram');
+        const loadingDiv = document.getElementById('loading');
+        const downloadPdfBtn = document.getElementById('downloadPdfBtn');
+        const generateDietBtn = document.getElementById('generateDietBtn');
+        const playAudioBtn = document.getElementById('playAudioBtn');
+        const dietProgramDiv = document.getElementById('dietProgram');
+        const messageBox = document.getElementById('messageBox');
+        const messageText = document.getElementById('messageText');
+
+        // C. LocalStorage Configuration
+        const STORAGE_KEY = 'trainingProgramData';
+
+        // Function to show a custom message box instead of alert()
+        function showMessage(text) {
+            messageText.innerText = text;
+            messageBox.style.display = 'block';
+        }
+
+        // Function to load the saved program from LocalStorage
+        function loadProgramFromStorage() {
+            const storedData = localStorage.getItem(STORAGE_KEY);
+            if (storedData) {
+                const data = JSON.parse(storedData);
+                trainingProgramDiv.innerHTML = data.program;
+                dietProgramDiv.innerHTML = data.diet || '';
+                outputCard.style.display = 'block';
+                dietProgramDiv.style.display = data.diet ? 'block' : 'none';
+            }
+        }
+
+        // D. Main function to generate the training program using Gemini API
+        async function generateContent(prompt, model = 'gemini-2.5-flash-preview-05-20') {
+            const maxRetries = 3;
+            let currentRetry = 0;
+            while (currentRetry < maxRetries) {
+                try {
+                    const payload = {
+                        contents: [{ parts: [{ text: prompt }] }]
+                    };
+                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${API_KEY}`;
+                    
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        const errorData = await response.json().catch(() => ({}));
+                        let errorMessage = `API Error: ${response.statusText}`;
+                        if (errorData && errorData.error && errorData.error.message) {
+                            errorMessage = errorData.error.message;
+                        }
+                        
+                        if (response.status === 429) {
+                            const delay = Math.pow(2, currentRetry) * 1000;
+                            await new Promise(resolve => setTimeout(resolve, delay));
+                            currentRetry++;
+                            continue;
+                        }
+
+                        // Provide a more specific error message based on common API errors
+                        if (response.status === 403) {
+                           throw new Error('خطا در دسترسی: کلید API معتبر نیست یا دسترسی به API برای این پروژه فعال نشده است. لطفاً کلید خود را بررسی کنید.');
+                        } else if (response.status === 400) {
+                           throw new Error(`خطا در درخواست: ورودی‌ها معتبر نیستند. جزئیات: ${errorMessage}`);
+                        } else {
+                           throw new Error(`خطای ناشناس در API: ${errorMessage}`);
+                        }
+                    }
+
+                    const data = await response.json();
+                    return data.candidates[0].content.parts[0].text;
+                } catch (error) {
+                    throw error;
+                }
+            }
+            throw new Error('خطا در تولید برنامه: تعداد دفعات تلاش برای ارتباط با سرور به پایان رسید. لطفاً مجدداً امتحان کنید.');
+        }
+
+        // Function to generate and display training program
+        async function generateAndDisplayTrainingProgram() {
+            const goal = goalInput.value;
+            const level = levelInput.value;
+            const equipment = equipmentInput.value;
+            
+            const prompt = `
+            شما یک مربی بدنسازی هستید که با هوش مصنوعی برنامه تمرینی حرفه‌ای یک‌ماهه تولید می‌کنید.
+            یک برنامه تمرینی یک‌ماهه (۴ هفته) برای فردی با اطلاعات زیر تولید کنید:
+            - **هدف:** ${goal}
+            - **سطح:** ${level}
+            - **تجهیزات در دسترس:** ${equipment}
+            
+            برنامه باید به صورت یکپارچه و خوانا شامل:
+            1.  مقدمه و توضیحات کلی در مورد اهمیت ورزش و تغذیه.
+            2.  برنامه تمرینی برای هر هفته (هفته اول تا چهارم) که شامل روزهای تمرینی و استراحت باشد.
+            3.  برای هر روز تمرینی، نام تمرینات، تعداد ست، تعداد تکرار و نکات کلیدی هر حرکت را بنویسید.
+            4.  توصیه‌های تغذیه‌ای و استراحت مناسب برای دستیابی به هدف.
+            5.  پایان برنامه با یک جمله انگیزشی.
+            
+            **نکته مهم:** پاسخ شما باید فقط برنامه تمرینی باشد و هیچ توضیحات اضافی دیگری در مورد API یا هوش مصنوعی نداشته باشد.
+            `
+            
+            outputCard.style.display = 'block';
+            trainingProgramDiv.style.display = 'none';
+            dietProgramDiv.style.display = 'none';
+            loadingDiv.style.display = 'flex';
+            
+            try {
+                const programText = await generateContent(prompt);
+                trainingProgramDiv.innerHTML = `<pre>${programText}</pre>`;
+                
+                const programData = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+                programData.program = `<pre>${programText}</pre>`;
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(programData));
+                
+                trainingProgramDiv.style.display = 'block';
+
+            } catch (error) {
+                console.error('Error:', error);
+                trainingProgramDiv.innerHTML = `<p style="color:red;">خطا در تولید برنامه: ${error.message}</p>`;
+            } finally {
+                loadingDiv.style.display = 'none';
+            }
+        }
+
+        // Function to generate and display diet program
+        async function generateAndDisplayDietProgram() {
+            const goal = goalInput.value;
+            
+            const prompt = `
+            شما یک متخصص تغذیه ورزشی هستید.
+            یک برنامه غذایی یک‌ماهه برای فردی با هدف "${goal}" تولید کنید. برنامه باید شامل:
+            1.  یک مقدمه کوتاه و کلی.
+            2.  نمونه برنامه غذایی برای یک روز کامل (صبحانه، ناهار، شام، میان‌وعده) با ذکر مواد غذایی.
+            3.  توضیحات کلی در مورد اهمیت هیدراتاسیون (آب‌رسانی).
+            4.  یک جمله انگیزشی در پایان.
+            
+            **نکته مهم:** پاسخ شما باید فقط برنامه غذایی باشد و هیچ توضیحات اضافی دیگری در مورد API یا هوش مصنوعی نداشته باشد.
+            `
+
+            dietProgramDiv.style.display = 'none';
+            loadingDiv.style.display = 'flex';
+
+            try {
+                const dietText = await generateContent(prompt);
+                dietProgramDiv.innerHTML = `<div class="card"><h2>برنامه غذایی</h2><pre>${dietText}</pre></div>`;
+                
+                const programData = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+                programData.diet = `<div class="card"><h2>برنامه غذایی</h2><pre>${dietText}</pre></div>`;
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(programData));
+
+                dietProgramDiv.style.display = 'block';
+            } catch (error) {
+                console.error('Error:', error);
+                dietProgramDiv.innerHTML = `<p style="color:red;">خطا در تولید برنامه غذایی: ${error.message}</p>`;
+            } finally {
+                loadingDiv.style.display = 'none';
+            }
+        }
+        
+        // Function to play a voice tip from Gemini TTS
+        async function playVoiceTip() {
+            const prompt = `Say in a knowledgeable and encouraging voice in Persian: 'استراحت به اندازه تمرین مهم است. به بدنتان فرصت دهید تا ریکاوری کند و قوی‌تر شود. با انگیزه ادامه دهید!'`;
+            
+            try {
+                const payload = {
+                    contents: [{ parts: [{ text: prompt }] }],
+                    generationConfig: {
+                        responseModalities: ["AUDIO"],
+                        speechConfig: {
+                            voiceConfig: {
+                                prebuiltVoiceConfig: { voiceName: "Rasalgethi" }
+                            }
+                        }
+                    },
+                    model: "gemini-2.5-flash-preview-tts"
+                };
+                
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${API_KEY}`;
+                
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                if (!response.ok) {
+                    throw new Error('خطا در تولید صدا');
+                }
+                
+                const result = await response.json();
+                const audioData = result?.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
+                const mimeType = result?.candidates?.[0]?.content?.parts?.[0]?.inlineData?.mimeType;
+
+                if (audioData && mimeType && mimeType.startsWith("audio/")) {
+                    const pcmData = base64ToArrayBuffer(audioData);
+                    const pcm16 = new Int16Array(pcmData);
+                    const sampleRate = parseInt(mimeType.match(/rate=(\d+)/)[1], 10);
+                    const wavBlob = pcmToWav(pcm16, sampleRate);
+                    const audioUrl = URL.createObjectURL(wavBlob);
+                    
+                    const audio = new Audio(audioUrl);
+                    audio.play();
+                } else {
+                    throw new Error('پاسخ صوتی نامعتبر');
+                }
+                
+            } catch (error) {
+                console.error('Error playing audio:', error);
+                showMessage('خطا در پخش صدای مربی: ' + error.message);
+            }
+        }
+
+        // Helper function to convert base64 to ArrayBuffer
+        function base64ToArrayBuffer(base64) {
+            const binaryString = window.atob(base64);
+            const len = binaryString.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binaryString.charCodeAt(i);
+            }
+            return bytes.buffer;
+        }
+
+        // Helper function to convert PCM data to WAV Blob
+        function pcmToWav(samples, sampleRate) {
+            const buffer = new ArrayBuffer(44 + samples.length * 2);
+            const view = new DataView(buffer);
+
+            function writeString(view, offset, string) {
+                for (let i = 0; i < string.length; i++) {
+                    view.setUint8(offset + i, string.charCodeAt(i));
+                }
+            }
+
+            // RIFF chunk descriptor
+            writeString(view, 0, 'RIFF');
+            view.setUint32(4, 36 + samples.length * 2, true);
+            writeString(view, 8, 'WAVE');
+            // FMT sub-chunk
+            writeString(view, 12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true); // PCM format
+            view.setUint16(22, 1, true); // Mono
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, sampleRate * 2, true);
+            view.setUint16(32, 2, true); // Block align
+            view.setUint16(34, 16, true); // Bits per sample
+            // DATA sub-chunk
+            writeString(view, 36, 'data');
+            view.setUint32(40, samples.length * 2, true);
+
+            // Write PCM data
+            for (let i = 0; i < samples.length; i++) {
+                view.setInt16(44 + i * 2, samples[i], true);
+            }
+
+            return new Blob([view], { type: 'audio/wav' });
+        }
+
+
+        // E. Event Handlers
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (coachApprovalCheckbox.checked) {
+                generateAndDisplayTrainingProgram();
+            } else {
+                showMessage('برای تولید برنامه، باید گزینه "تایید توسط مربی" را فعال کنید.');
+            }
+        });
+
+        // F. PDF Download Logic
+        downloadPdfBtn.addEventListener('click', () => {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({
+                orientation: 'p',
+                unit: 'mm',
+                format: 'a4'
+            });
+            
+            const elementToPrint = document.getElementById('trainingProgram');
+            
+            // Generate PDF from HTML content
+            doc.html(elementToPrint, {
+                callback: function (pdf) {
+                    pdf.save('برنامه-تمرینی.pdf');
+                },
+                x: 10,
+                y: 10,
+                width: 190,
+                windowWidth: 700,
+                html2canvas: {
+                    scale: 0.8,
+                    useCORS: true,
+                },
+            });
+        });
+
+        generateDietBtn.addEventListener('click', generateAndDisplayDietProgram);
+        playAudioBtn.addEventListener('click', playVoiceTip);
+
+        // G. Load saved program on page load
+        document.addEventListener('DOMContentLoaded', loadProgramFromStorage);
+
+    </script>
+</body>
+</html>
